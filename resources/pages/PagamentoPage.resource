@@ -1,7 +1,6 @@
 *** Settings ***
 Library    Browser
 
-
 *** Variables ***
 ${CAMPO_NUMERO_CARTAO}      id=card_number
 ${CAMPO_VALIDADE}           id=card_validity

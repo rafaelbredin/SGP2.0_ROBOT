@@ -41,3 +41,4 @@ Fazer Login
     Fill Text                  ${CAMPO_SENHA}    ${SENHA_LOGIN}
     Click                      ${BTN_ENTRAR}
     Sleep                      3s
+    
