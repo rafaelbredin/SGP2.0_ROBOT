@@ -160,9 +160,15 @@ ${FECHAR_MODAL}                     xpath=//*[@id="radix-:r3:"]/button/span
 
 
 Fechar Modal De Boas Vindas
-    Wait For Elements State    ${BTN_MODAL_OK}    visible    timeout=15s
-    Click                      ${BTN_MODAL_OK}
+    ${modal_apareceu}=    Run Keyword And Return Status
+    ...    Wait For Elements State    ${BTN_MODAL_OK}    visible    timeout=10s
 
+    IF    ${modal_apareceu}
+        Click    ${BTN_MODAL_OK}
+        Sleep    1s
+    ELSE
+        Log To Console    Nenhum modal de boas-vindas apareceu — seguindo o fluxo
+    END
 
 
 Limpar Selecoes

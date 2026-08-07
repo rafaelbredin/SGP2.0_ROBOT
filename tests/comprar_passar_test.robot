@@ -13,12 +13,13 @@ ${EMAIL}      %{PV_EMAIL}
 ${PASSWORD}   %{PV_PASSWORD}
 
 *** Test Cases ***
-
 Comprar Passagem
     New Page       ${BASE_URL}
     Wait For Load State    networkidle
-    Fazer Login    ${EMAIL}    ${PASSWORD}  
-    
+    Fechar Modal Inicial
+    Fazer Login    ${EMAIL}    ${PASSWORD}
+    Fechar Modal De Boas Vindas
+
     Preencher Campos de Viagem - Ida e Volta - EFC - Tarifa Normal
     Validar Campos Preenchidos
     Seguir Para Pagamento
