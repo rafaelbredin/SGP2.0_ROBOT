@@ -34,3 +34,4 @@ Login Com Email Invalido
     Wait For Load State    networkidle
     Fazer Login    ${email_vazio}      ""
     Wait For Elements State    ${erro_email_invalido}    
+    

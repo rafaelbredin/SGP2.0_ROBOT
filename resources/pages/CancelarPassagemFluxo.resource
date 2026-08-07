@@ -22,3 +22,4 @@ Fluxo Completo De Cancelamento
     Take Screenshot    EOF
     Validar Retorno Para Minhas Viagens
     Validar Status Cancelado    ${localizador}
+    
