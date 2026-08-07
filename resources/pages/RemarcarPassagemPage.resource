@@ -1,10 +1,30 @@
 ﻿*** Settings ***
-Library    Browser
-Library    String
-Library    Collections
+Documentation    Keywords para o fluxo de consulta e remarcacao de passagens
+...              (menu lateral, busca por localizador, listagem, remarcacao,
+...              escolha de assentos, pagamento e validacoes).
+Library          Browser
+Library          String
+Library          Collections
 
 
 *** Variables ***
+
+# --- URLs ---
+${URL_MINHAS_VIAGENS}               https://tremdepassageiros-pv-qa.valeglobal.net/travels
+
+# --- Timeouts padronizados ---
+${TIMEOUT_VERIFICACAO_DATA}         10s
+${TIMEOUT_MUITO_CURTO}              8s
+${TIMEOUT_CURTO}                    15s
+${TIMEOUT_MEDIO}                    20s
+${TIMEOUT_LONGO}                    30s
+${TIMEOUT_MUITO_LONGO}              60s
+
+# --- Pausas padronizadas ---
+${PAUSA_CURTA}                      1s
+${PAUSA_PADRAO}                     2s
+${PAUSA_LONGA}                      5s
+${PAUSA_MUITO_LONGA}                10s
 
 # --- Menu lateral ---
 ${BTN_MENU_LATERAL}                 xpath=//img[@alt="Abrir menu lateral"]
@@ -42,19 +62,28 @@ ${ICONE_FECHAR_MODAL}               xpath=//span[contains(@class,"material-icons
 # ==========================================================
 
 Abrir Menu Lateral
-    Wait For Elements State    ${BTN_MENU_LATERAL}    visible    timeout=30s
+    Wait For Elements State    ${BTN_MENU_LATERAL}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_MENU_LATERAL}
-    Sleep                      1s
+    Sleep                      ${PAUSA_CURTA}
 
 
 Ir Para Consultar Passagens
     Abrir Menu Lateral
 
-    Wait For Elements State    ${OPCAO_CONSULTAR_PASSAGENS}    visible    timeout=30s
+    Wait For Elements State    ${OPCAO_CONSULTAR_PASSAGENS}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${OPCAO_CONSULTAR_PASSAGENS}
 
-    Wait For Elements State    ${CAMPO_LOCALIZADOR}    visible    timeout=30s
-    Sleep                      2s
+    Wait For Elements State    ${CAMPO_LOCALIZADOR}    visible    timeout=${TIMEOUT_LONGO}
+    Sleep                      ${PAUSA_PADRAO}
+
+
+Voltar Para Listagem De Viagens
+    [Documentation]    Navega diretamente para a tela "Minhas Viagens" via URL
+    ...                e aguarda o campo de busca ficar visivel. Usado para
+    ...                reiniciar a listagem durante tentativas sucessivas.
+    Go To    ${URL_MINHAS_VIAGENS}
+    Wait For Elements State    ${CAMPO_LOCALIZADOR}    visible    timeout=${TIMEOUT_CURTO}
+    Sleep    ${PAUSA_PADRAO}
 
 
 # ==========================================================
@@ -66,25 +95,33 @@ Buscar Passagem Por Localizador
 
     Fill Text    ${CAMPO_LOCALIZADOR}    ${localizador}
     Click        ${BTN_BUSCAR}
-    Sleep        2s
+    Sleep        ${PAUSA_PADRAO}
 
 
 Abrir Detalhes Da Primeira Passagem Disponivel
     ${xpath_botao}=    Set Variable
     ...    xpath=(//button[@title="Ver detalhes" and not(@disabled)])[1]
 
-    Wait For Elements State    ${xpath_botao}    visible    timeout=30s
+    Wait For Elements State    ${xpath_botao}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${xpath_botao}
 
-    Wait For Elements State    ${BTN_REMARCAR}    visible    timeout=30s
+    Wait For Elements State    ${BTN_REMARCAR}    visible    timeout=${TIMEOUT_LONGO}
 
 
 Abrir Detalhes De Passagem Remarcavel
     [Documentation]    Percorre a listagem de passagens (ate 10 tentativas) procurando
-    ...                a primeira cujo status permita remarcacao (ignora "Aguardando
-    ...                pagamento" e "Cancelado") e cujo botao "Remarcar" esteja habilitado.
-    ...                Se a passagem atual nao puder ser remarcada, volta para a listagem
-    ...                (via URL) e tenta a proxima.
+    ...                a primeira que atenda a TODOS os criterios de elegibilidade:
+    ...                (1) status valido (nao "Aguardando pagamento" nem "Cancelado"),
+    ...                (2) botao "Remarcar" habilitado, e
+    ...                (3) possui pelo menos uma data disponivel para remarcacao.
+    ...                Passagens que falham em qualquer criterio sao descartadas e a
+    ...                busca segue para a proxima da listagem.
+    ...
+    ...                IMPORTANTE (mudanca de contrato): esta keyword ja deixa a
+    ...                remarcacao INICIADA (botao "Remarcar" clicado, tela de selecao
+    ...                de datas visivel) na passagem retornada — nao chame
+    ...                "Iniciar Remarcacao" novamente depois dela. Retorna o
+    ...                localizador da passagem escolhida.
 
     @{status_invalidos}=    Create List    Aguardando pagamento    Cancelado
 
@@ -92,7 +129,7 @@ Abrir Detalhes De Passagem Remarcavel
 
         Wait For Elements State
         ...    xpath=(//button[@title="Ver detalhes" and not(@disabled)])[1]
-        ...    visible    timeout=20s
+        ...    visible    timeout=${TIMEOUT_MEDIO}
 
         ${xpath_botao}=    Set Variable
         ...    xpath=(//button[@title="Ver detalhes" and not(@disabled)])[${indice}]
@@ -113,40 +150,47 @@ Abrir Detalhes De Passagem Remarcavel
             ${status_texto}=    Get Text    ${xpath_status}
             Log To Console    TENTATIVA ${indice} - Status: ${status_texto}
 
-            ${status_invalido}=    Evaluate    "${status_texto}" in $status_invalidos
+            ${status_invalido}=    Evaluate    $status_texto in $status_invalidos
 
             IF    ${status_invalido}
                 Log To Console    TENTATIVA ${indice} - Status invalido para remarcacao, pulando
-                Go To    https://tremdepassageiros-pv-qa.valeglobal.net/travels
-                Wait For Elements State    ${CAMPO_LOCALIZADOR}    visible    timeout=15s
-                Sleep    2s
+                Voltar Para Listagem De Viagens
                 CONTINUE
             END
         END
 
         Click    ${xpath_botao}
-        Wait For Elements State    ${BTN_REMARCAR}    visible    timeout=15s
+        Wait For Elements State    ${BTN_REMARCAR}    visible    timeout=${TIMEOUT_CURTO}
 
         ${estados}=    Get Element States    ${BTN_REMARCAR}
         ${desabilitado}=    Evaluate    'disabled' in $estados
 
         Log To Console    TENTATIVA ${indice} - Remarcar desabilitado? ${desabilitado}
 
-        IF    not ${desabilitado}
-            RETURN
+        IF    ${desabilitado}
+            Voltar Para Listagem De Viagens
+            CONTINUE
         END
 
-        Go To    https://tremdepassageiros-pv-qa.valeglobal.net/travels
-        Wait For Elements State    ${CAMPO_LOCALIZADOR}    visible    timeout=15s
-        Sleep    2s
+        ${localizador}=    Capturar Localizador Da Passagem
+
+        Iniciar Remarcacao
+        ${data_disponivel}=    Verificar Se Ha Data Disponivel Para Remarcacao
+
+        IF    ${data_disponivel}
+            RETURN    ${localizador}
+        END
+
+        Log To Console    TENTATIVA ${indice} - Sem data disponivel para remarcacao, pulando
+        Voltar Para Listagem De Viagens
 
     END
 
-    Fail    Nenhuma passagem remarcavel (status valido + botao habilitado) foi encontrada
+    Fail    Nenhuma passagem remarcavel (status valido + botao habilitado + data disponivel) foi encontrada
 
 
 Capturar Localizador Da Passagem
-    Wait For Elements State    ${LOCALIZADOR_EXIBIDO}    visible    timeout=15s
+    Wait For Elements State    ${LOCALIZADOR_EXIBIDO}    visible    timeout=${TIMEOUT_CURTO}
 
     ${localizador}=    Get Text    ${LOCALIZADOR_EXIBIDO}
 
@@ -161,35 +205,50 @@ Capturar Localizador Da Passagem
 
 Iniciar Remarcacao
     Click    ${BTN_REMARCAR}
-    Sleep    2s
+    Sleep    ${PAUSA_PADRAO}
+
+
+Verificar Se Ha Data Disponivel Para Remarcacao
+    [Documentation]    Retorna ${TRUE} se, apos iniciar a remarcacao, a tela de
+    ...                selecao de datas ficou visivel (ou seja, existe pelo menos
+    ...                uma data disponivel para essa passagem). Retorna ${FALSE}
+    ...                se o dropdown de datas nao aparecer dentro do timeout —
+    ...                sinal de que a passagem nao tem data disponivel.
+
+    ${data_disponivel}=    Run Keyword And Return Status
+    ...    Wait For Elements State    ${DROPDOWN_SELECIONE_DATA}    visible    timeout=${TIMEOUT_VERIFICACAO_DATA}
+
+    Log To Console    Data disponivel para remarcacao? ${data_disponivel}
+
+    RETURN    ${data_disponivel}
 
 
 Selecionar Primeira Data Disponivel
-    Wait For Elements State    ${DROPDOWN_SELECIONE_DATA}    visible    timeout=30s
+    Wait For Elements State    ${DROPDOWN_SELECIONE_DATA}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${DROPDOWN_SELECIONE_DATA}
 
-    Wait For Elements State    ${PRIMEIRA_DATA_DISPONIVEL}    visible    timeout=15s
+    Wait For Elements State    ${PRIMEIRA_DATA_DISPONIVEL}    visible    timeout=${TIMEOUT_CURTO}
     Click                      ${PRIMEIRA_DATA_DISPONIVEL}
 
-    Sleep    2s
+    Sleep    ${PAUSA_PADRAO}
 
 
 Clicar Escolher Assentos
-    Wait For Elements State    ${BTN_ESCOLHER_ASSENTOS}    enabled    timeout=30s
+    Wait For Elements State    ${BTN_ESCOLHER_ASSENTOS}    enabled    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_ESCOLHER_ASSENTOS}
-    Sleep                      2s
+    Sleep                      ${PAUSA_PADRAO}
 
 
 Selecionar Primeiro Assento Disponivel
-    Wait For Elements State    ${PRIMEIRO_ASSENTO_DISPONIVEL}    visible    timeout=30s
+    Wait For Elements State    ${PRIMEIRO_ASSENTO_DISPONIVEL}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${PRIMEIRO_ASSENTO_DISPONIVEL}
-    Sleep    1s
+    Sleep    ${PAUSA_CURTA}
 
 
 Clicar Seguir Para Pagamento
-    Wait For Elements State    ${BTN_SEGUIR_PAGAMENTO}    enabled    timeout=15s
+    Wait For Elements State    ${BTN_SEGUIR_PAGAMENTO}    enabled    timeout=${TIMEOUT_CURTO}
     Click                      ${BTN_SEGUIR_PAGAMENTO}
-    Sleep    2s
+    Sleep    ${PAUSA_PADRAO}
 
 
 Verificar Se Remarcacao E Gratuita
@@ -198,7 +257,7 @@ Verificar Se Remarcacao E Gratuita
     ...                ${FALSE} se a tela de forma de pagamento apareceu.
 
     ${pagamento_apareceu}=    Run Keyword And Return Status
-    ...    Wait For Elements State    ${BTN_FORMA_PAGAMENTO_CREDITO}    visible    timeout=8s
+    ...    Wait For Elements State    ${BTN_FORMA_PAGAMENTO_CREDITO}    visible    timeout=${TIMEOUT_MUITO_CURTO}
 
     ${gratuita}=    Evaluate    not ${pagamento_apareceu}
     Log To Console    Remarcacao gratuita? ${gratuita}
@@ -207,15 +266,15 @@ Verificar Se Remarcacao E Gratuita
 
 
 Selecionar Forma De Pagamento Credito
-    Wait For Elements State    ${BTN_FORMA_PAGAMENTO_CREDITO}    visible    timeout=15s
+    Wait For Elements State    ${BTN_FORMA_PAGAMENTO_CREDITO}    visible    timeout=${TIMEOUT_CURTO}
     Click                      ${BTN_FORMA_PAGAMENTO_CREDITO}
-    Sleep    1s
+    Sleep    ${PAUSA_CURTA}
 
 
 Clicar Gerar Passagem
-    Wait For Elements State    ${BTN_GERAR_PASSAGEM}    enabled    timeout=30s
+    Wait For Elements State    ${BTN_GERAR_PASSAGEM}    enabled    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_GERAR_PASSAGEM}
-    Sleep    5s
+    Sleep    ${PAUSA_LONGA}
 
 
 # ==========================================================
@@ -223,10 +282,11 @@ Clicar Gerar Passagem
 # ==========================================================
 
 Validar Retorno Para Minhas Viagens
-    Wait For Elements State    ${TITULO_MINHAS_VIAGENS}    visible    timeout=60s
+    Wait For Elements State    ${TITULO_MINHAS_VIAGENS}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     ${url}=    Get Url
     Should Contain    ${url}    /travels
+
 
 Fechar Modal Pagamento Confirmado
     [Documentation]    Fecha o modal de confirmação (pago ou gratuito).
@@ -234,12 +294,12 @@ Fechar Modal Pagamento Confirmado
     ...                comportamento pode variar entre remarcação paga/gratuita.
 
     ${modal_apareceu}=    Run Keyword And Return Status
-    ...    Wait For Elements State    ${ICONE_FECHAR_MODAL}    visible    timeout=15s
+    ...    Wait For Elements State    ${ICONE_FECHAR_MODAL}    visible    timeout=${TIMEOUT_CURTO}
 
     IF    ${modal_apareceu}
-        Sleep    5s
+        Sleep    ${PAUSA_LONGA}
         Click    ${ICONE_FECHAR_MODAL}
-        Sleep    10s
+        Sleep    ${PAUSA_MUITO_LONGA}
     ELSE
         Log To Console    Nenhum modal de confirmação apareceu — seguindo o fluxo
     END

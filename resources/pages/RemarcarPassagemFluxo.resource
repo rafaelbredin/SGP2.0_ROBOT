@@ -1,20 +1,33 @@
 *** Settings ***
-Resource    LoginPage.resource
-Resource    RemarcarPassagemPage.resource
-Resource    PagamentoPage.resource
+Documentation    Fluxo de negocio completo de remarcacao de passagem: login,
+...              busca de passagem remarcavel com data disponivel, selecao de
+...              data/assento, pagamento (quando aplicavel) e validacao de
+...              retorno.
+Library          Browser
+Resource         LoginPage.resource
+Resource         RemarcarPassagemPage.resource
+Resource         PagamentoPage.resource
 
 
 *** Keywords ***
 
 Fluxo Completo De Remarcacao
+    [Documentation]    Executa o fluxo ponta a ponta de remarcacao: login,
+    ...                localiza uma passagem remarcavel que tenha data
+    ...                disponivel (pulando automaticamente passagens sem
+    ...                data), remarca para a primeira data/assento
+    ...                disponivel, paga (se a remarcacao nao for gratuita)
+    ...                e valida o retorno para a listagem de viagens.
+
     Abrir Sistema
     Fazer Login
     Ir Para Consultar Passagens
-    Abrir Detalhes De Passagem Remarcavel
 
-    ${localizador}=    Capturar Localizador Da Passagem
+    # "Abrir Detalhes De Passagem Remarcavel" ja deixa a remarcacao iniciada
+    # (Remarcar clicado + data disponivel confirmada) na passagem retornada.
+    # Nao chamar "Iniciar Remarcacao" novamente aqui.
+    ${localizador}=    Abrir Detalhes De Passagem Remarcavel
 
-    Iniciar Remarcacao
     Selecionar Primeira Data Disponivel
     Clicar Escolher Assentos
     Selecionar Primeiro Assento Disponivel
