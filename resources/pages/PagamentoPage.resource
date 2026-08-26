@@ -1,5 +1,6 @@
 *** Settings ***
 Library    Browser
+Resource   ../variables.robot
 Resource   ../massa_teste.robot
 
 *** Variables ***
@@ -14,21 +15,21 @@ ${BTN_CONFIRMAR_PAGAMENTO}  xpath=//button[contains(@class,"confirmation-btn") a
 *** Keywords ***
 
 Preencher Dados Do Cartao De Teste
-    Wait For Elements State    ${CAMPO_NUMERO_CARTAO}    visible    timeout=30s
+    Wait For Elements State    ${CAMPO_NUMERO_CARTAO}    visible    timeout=${TIMEOUT_LONGO}
 
     Fill Text    ${CAMPO_NUMERO_CARTAO}    ${NUMERO_CARTAO_TESTE}
     Fill Text    ${CAMPO_VALIDADE}         ${VALIDADE_CARTAO_TESTE}
     Fill Text    ${CAMPO_CVV}              ${CVV_CARTAO_TESTE}
     Fill Text    ${CAMPO_NOME_CARTAO}      ${NOME_CARTAO_TESTE}
 
-    Sleep    1s
+    Sleep    ${PAUSA_CURTA}
 
 
 Confirmar Pagamento
-    Wait For Elements State    ${BTN_CONTINUAR_PAGAMENTO}    enabled    timeout=15s
+    Wait For Elements State    ${BTN_CONTINUAR_PAGAMENTO}    enabled    timeout=${TIMEOUT_CURTO}
     Click                      ${BTN_CONTINUAR_PAGAMENTO}
-    Sleep    3s
+    Sleep    ${PAUSA_MEDIA}
 
-    Wait For Elements State    ${BTN_CONFIRMAR_PAGAMENTO}    visible    timeout=15s
+    Wait For Elements State    ${BTN_CONFIRMAR_PAGAMENTO}    visible    timeout=${TIMEOUT_CURTO}
     Click                      ${BTN_CONFIRMAR_PAGAMENTO}
-    Sleep    10s
+    Sleep    ${PAUSA_MUITO_LONGA}

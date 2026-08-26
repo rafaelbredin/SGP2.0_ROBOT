@@ -1,9 +1,13 @@
 *** Settings ***
+Documentation    Keywords para o fluxo de compra de passagem: selecao de
+...              viagem (origem/destino/data/tarifa), escolha de assentos,
+...              dados do passageiro/documento, pagamento via SafraPay e
+...              validacoes de retorno.
 Library    Browser
 Library    String
 Library    Collections
+Resource   ../variables.robot
 Resource   ../massa_teste.robot
-
 
 *** Variables ***
 
@@ -24,18 +28,15 @@ ${CAMPO_DESTINO}                    xpath=(//div[contains(@class,"sc-iEqALP")])[
 ${CIDADE_ORIGEM}                    xpath=(//*[normalize-space(.)="São Luis" or normalize-space(.)="São Luís"])[last()]
 ${CIDADE_DESTINO}                   xpath=(//*[normalize-space(.)="Arari"])[last()]
 
-
 # Datas
 ${CAMPO_DATA}                       xpath=(//button[.//span[contains(normalize-space(.),"Selecione")]])[1]
 
 ${DATA_ESCOLHIDA}                   xpath=(//div[@role="option" and @aria-disabled="false" and contains(@class,"react-datepicker__day") and not(contains(@class,"outside-month"))])[1]
 
-
 # Data volta
 ${CAMPO_DATA_VOLTA}                 xpath=//*[@id="root"]/div[3]/div/div[4]/div[2]/div[1]/div[2]/div/div[2]/div[2]/div/div/button/span[1]
 
 ${DATA_VOLTA_DISPONIVEL}            xpath=(//*[@id="root"]//div[@role="option" and @aria-disabled="false" and contains(@class,"react-datepicker__day")])[last()]
-
 
 # Tipo de passagem
 ${BTN_TIPO_PASSAGEM}                xpath=(//button[contains(normalize-space(.),"Tipos de Passagem") and not(@disabled)])[1]
@@ -44,7 +45,6 @@ ${BTN_TIPO_PASSAGEM_VOLTA}          xpath=//*[@id="root"]/div[3]/div/div[4]/div[
 
 ${OPCAO_TARIFA_NORMAL}              xpath=//div[@title="Tarifa Normal"]
 
-
 # Passageiros
 ${BTN_MAIS_ADULTO}                  xpath=//div[@role="group" and @aria-label="Tarifa Normal"]//button[last()]
 
@@ -52,17 +52,14 @@ ${BTN_CONFIRMAR_PASSAGEIROS}        xpath=(//button[contains(normalize-space(.),
 
 ${BTN_CONFIRMAR_PASSAGEIROS_VOLTA}  xpath=(//button[.//span[normalize-space(.)="Confirmar"]])[last()]
 
-
 # Limpar seleção
 ${BTN_LIMPAR_SELECOES}              xpath=(//button[contains(normalize-space(.),"Limpar Seleções")])[1]
-
 
 # Escolha de assentos
 ${BTN_SEGUIR_ESCOLHA_ASSENTOS}      xpath=//button[contains(normalize-space(.),"Escolher assentos") or contains(normalize-space(.),"Seguir para Escolha de Assentos")]
 ${BTN_CONCORDAR_TERMOS}             xpath=//*[@id="root"]/div[3]/div[2]/div/div[3]/button[2]
 
 ${PRIMEIRO_ASSENTO_DISPONIVEL}      xpath=(//span[@role="button" and @tabindex="0"])[1]
-
 
 # Dados passageiro
 ${CAMPO_NOME_IDA}                   css=input[name="nome-completo-0-ida"]
@@ -120,7 +117,6 @@ ${PREENCHER_DADOS_PAGAMENTO_CVV}    xpath=//*[@id="card_cvv"]
 
 ${PREENCHER_DADOS_PAGAMENTO_NAME}   xpath=//*[@id="card_name"]
 
-
 # Finalização
 ${FINALIZAR_PAGAMENTO}              xpath=//*[@id="app"]/div[2]/div[2]/div[2]/div/div[2]/div[1]/div[1]/div[2]/button
 
@@ -130,167 +126,132 @@ ${VALIDAR_PAGINA}                   xpath=//body
 
 ${FECHAR_MODAL}                     xpath=//*[@id="radix-:r3:"]/button/span
 
-
-
 *** Keywords ***
-
 
 Fechar Modal De Boas Vindas
     ${modal_apareceu}=    Run Keyword And Return Status
-    ...    Wait For Elements State    ${BTN_MODAL_OK}    visible    timeout=10s
+    ...    Wait For Elements State    ${BTN_MODAL_OK}    visible    timeout=${TIMEOUT_PADRAO}
 
     IF    ${modal_apareceu}
         Click    ${BTN_MODAL_OK}
-        Sleep    1s
+        Sleep    ${PAUSA_CURTA}
     ELSE
         Log To Console    Nenhum modal de boas-vindas apareceu — seguindo o fluxo
     END
 
-
 Limpar Selecoes
-    Wait For Elements State    ${BTN_LIMPAR_SELECOES}    visible    timeout=30s
+    Wait For Elements State    ${BTN_LIMPAR_SELECOES}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_LIMPAR_SELECOES}
-    Sleep                      2s
-
-
+    Sleep                      ${PAUSA_PADRAO}
 
 Selecionar Tipo de Viagem - Ida e Volta
-    Wait For Elements State    ${BTN_VIAGEM_IDA_VOLTA}    visible    timeout=30s
+    Wait For Elements State    ${BTN_VIAGEM_IDA_VOLTA}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_VIAGEM_IDA_VOLTA}
-    Sleep                      2s
-
-
+    Sleep                      ${PAUSA_PADRAO}
 
 Selecionar Ferrovia - EFC
-    Wait For Elements State    ${OPCAO_FERROVIA_EFC}    visible    timeout=30s
+    Wait For Elements State    ${OPCAO_FERROVIA_EFC}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${OPCAO_FERROVIA_EFC}
-    Sleep                      2s
-
-
+    Sleep                      ${PAUSA_PADRAO}
 
 Selecionar Origem e Destino
     Click                      ${CAMPO_ORIGEM}
 
-    Wait For Elements State    ${CIDADE_ORIGEM}    visible    timeout=30s
+    Wait For Elements State    ${CIDADE_ORIGEM}    visible    timeout=${TIMEOUT_LONGO}
 
     Click                      ${CIDADE_ORIGEM}
 
-
     Click                      ${CAMPO_DESTINO}
 
-    Wait For Elements State    ${CIDADE_DESTINO}    visible    timeout=30s
+    Wait For Elements State    ${CIDADE_DESTINO}    visible    timeout=${TIMEOUT_LONGO}
 
     Click                      ${CIDADE_DESTINO}
-
-
 
 Selecionar Data da Viagem
 
     Wait For Elements State
     ...    ${CAMPO_DATA}
     ...    visible
-    ...    timeout=30s
-
+    ...    timeout=${TIMEOUT_LONGO}
 
     Scroll To Element
     ...    ${CAMPO_DATA}
 
-
-    Sleep    2s
-
+    Sleep    ${PAUSA_PADRAO}
 
     Click
     ...    ${CAMPO_DATA}
 
-
     Wait For Elements State
     ...    ${DATA_ESCOLHIDA}
     ...    visible
-    ...    timeout=30s
-
+    ...    timeout=${TIMEOUT_LONGO}
 
     Click
     ...    ${DATA_ESCOLHIDA}
 
-
-    Sleep    3s
-
+    Sleep    ${PAUSA_MEDIA}
 
     Wait For Elements State
     ...    ${CAMPO_DATA_VOLTA}
     ...    visible
-    ...    timeout=30s
-
+    ...    timeout=${TIMEOUT_LONGO}
 
     Click
     ...    ${CAMPO_DATA_VOLTA}
 
-
     Wait For Elements State
     ...    ${DATA_VOLTA_DISPONIVEL}
     ...    visible
-    ...    timeout=30s
-
+    ...    timeout=${TIMEOUT_LONGO}
 
     Click
     ...    ${DATA_VOLTA_DISPONIVEL}
 
-
-    Sleep    3s
+    Sleep    ${PAUSA_MEDIA}
     
 Selecionar Tipo de Passagem - Tarifa Normal
-    Wait For Elements State    ${BTN_TIPO_PASSAGEM}    enabled    timeout=60s
+    Wait For Elements State    ${BTN_TIPO_PASSAGEM}    enabled    timeout=${TIMEOUT_MUITO_LONGO}
     Click                      ${BTN_TIPO_PASSAGEM}
 
-
-    Wait For Elements State    ${OPCAO_TARIFA_NORMAL}    visible    timeout=30s
+    Wait For Elements State    ${OPCAO_TARIFA_NORMAL}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${OPCAO_TARIFA_NORMAL}
 
-
-    Wait For Elements State    ${BTN_MAIS_ADULTO}    enabled    timeout=30s
+    Wait For Elements State    ${BTN_MAIS_ADULTO}    enabled    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_MAIS_ADULTO}
 
-
-    Wait For Elements State    ${BTN_CONFIRMAR_PASSAGEIROS}    enabled    timeout=30s
+    Wait For Elements State    ${BTN_CONFIRMAR_PASSAGEIROS}    enabled    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_CONFIRMAR_PASSAGEIROS}
 
-
-    Wait For Elements State    ${BTN_CONFIRMAR_PASSAGEIROS}    hidden    timeout=30s
-
-
+    Wait For Elements State    ${BTN_CONFIRMAR_PASSAGEIROS}    hidden    timeout=${TIMEOUT_LONGO}
 
 Selecionar Tipo de Passagem - Tarifa Normal - Volta
-    Wait For Elements State    ${BTN_TIPO_PASSAGEM_VOLTA}    enabled    timeout=60s
+    Wait For Elements State    ${BTN_TIPO_PASSAGEM_VOLTA}    enabled    timeout=${TIMEOUT_MUITO_LONGO}
 
     Scroll To Element          ${BTN_TIPO_PASSAGEM_VOLTA}
 
     Click                      ${BTN_TIPO_PASSAGEM_VOLTA}
 
-
-    Wait For Elements State    ${OPCAO_TARIFA_NORMAL}    visible    timeout=30s
+    Wait For Elements State    ${OPCAO_TARIFA_NORMAL}    visible    timeout=${TIMEOUT_LONGO}
 
     Click                      ${OPCAO_TARIFA_NORMAL}
 
-
-    Wait For Elements State    ${BTN_MAIS_ADULTO}    enabled    timeout=30s
+    Wait For Elements State    ${BTN_MAIS_ADULTO}    enabled    timeout=${TIMEOUT_LONGO}
 
     Click                      ${BTN_MAIS_ADULTO}
 
-
-    Wait For Elements State    ${BTN_CONFIRMAR_PASSAGEIROS_VOLTA}    visible    timeout=30s
+    Wait For Elements State    ${BTN_CONFIRMAR_PASSAGEIROS_VOLTA}    visible    timeout=${TIMEOUT_LONGO}
 
     Click                      ${BTN_CONFIRMAR_PASSAGEIROS_VOLTA}
 
-
-    Wait For Elements State    ${BTN_CONFIRMAR_PASSAGEIROS_VOLTA}    hidden    timeout=30s
-
+    Wait For Elements State    ${BTN_CONFIRMAR_PASSAGEIROS_VOLTA}    hidden    timeout=${TIMEOUT_LONGO}
 
 Seguir Para a Escolha de Assentos
 
     Wait For Elements State
     ...    ${BTN_SEGUIR_ESCOLHA_ASSENTOS}
     ...    visible
-    ...    timeout=120s
+    ...    timeout=${TIMEOUT_MUITO_MUITO_LONGO}
 
     Scroll To Element
     ...    ${BTN_SEGUIR_ESCOLHA_ASSENTOS}
@@ -298,43 +259,38 @@ Seguir Para a Escolha de Assentos
     Click
     ...    ${BTN_SEGUIR_ESCOLHA_ASSENTOS}
 
-    Sleep    5s
-
+    Sleep    ${PAUSA_LONGA}
 
     Wait For Elements State
     ...    ${BTN_CONCORDAR_TERMOS}
     ...    visible
-    ...    timeout=60s
-
+    ...    timeout=${TIMEOUT_MUITO_LONGO}
 
     Click
     ...    ${BTN_CONCORDAR_TERMOS}
 
-
-    Sleep    5s
-
+    Sleep    ${PAUSA_LONGA}
 
 Selecionar Assento Disponivel
 
     Wait For Elements State
     ...    xpath=//span[@aria-current="page" and contains(normalize-space(.),"Ida")]
     ...    visible
-    ...    timeout=60s
+    ...    timeout=${TIMEOUT_MUITO_LONGO}
 
     Click
     ...    xpath=(//span[@aria-current="page" and contains(normalize-space(.),"Ida")]/following::span[@role="button" and @tabindex="0"])[1]
 
-    Sleep    10s
-
+    Sleep    ${PAUSA_MUITO_LONGA}
 
 Selecionar Assento Volta
 
     Wait For Elements State
     ...    xpath=//span[@aria-current="page" and normalize-space(.)="Escolha de assentos: Volta"]
     ...    visible
-    ...    timeout=60s
+    ...    timeout=${TIMEOUT_MUITO_LONGO}
 
-    Sleep    2s
+    Sleep    ${PAUSA_PADRAO}
 
     ${assentos_volta}=    Get Elements
     ...    xpath=(//span[@aria-current="page" and normalize-space(.)="Escolha de assentos: Volta"]/following::span[@role="button" and @tabindex="0"])
@@ -348,7 +304,7 @@ Selecionar Assento Volta
     Click
     ...    ${assentos_volta}[0]
 
-    Sleep    3s
+    Sleep    ${PAUSA_MEDIA}
 
 Preencher Campos de Viagem - Ida e Volta - EFC - Tarifa Normal
 
@@ -378,31 +334,12 @@ Preencher Campos de Viagem - Ida e Volta - EFC - Tarifa Normal
 
     Preencher Dados Complementares
 
-Gerar Massa De Dados Aleatoria
-    ${numero}=    Evaluate    random.randint(10000,99999)    random
-
-    ${nome}=      Set Variable    RF AUTOMACAO ${numero}
-
-
-    ${email}=     Evaluate    ''.join(random.choice('abcdefghijklmnopqrstuvwxyz') for _ in range(12)) + '@gmail.com'    random
-
-
-    ${rg}=        Evaluate    str(random.randint(100000000,99999999999))    random
-
-
-    Set Test Variable    ${NOME_PASSAGEIRO}    ${nome}
-
-    Set Test Variable    ${EMAIL_PASSAGEIRO}              ${email}
-
-    Set Test Variable    ${RG}                 ${rg}
-
-
 Preencher Dados do Passageiro
 
     Wait For Elements State
     ...    ${CAMPO_NOME_IDA}
     ...    visible
-    ...    timeout=120s
+    ...    timeout=${TIMEOUT_MUITO_MUITO_LONGO}
 
     Fill Text
     ...    ${CAMPO_NOME_IDA}
@@ -411,7 +348,7 @@ Preencher Dados do Passageiro
     Wait For Elements State
     ...    ${CAMPO_NOME_VOLTA}
     ...    visible
-    ...    timeout=120s
+    ...    timeout=${TIMEOUT_MUITO_MUITO_LONGO}
 
     Fill Text
     ...    ${CAMPO_NOME_VOLTA}
@@ -424,28 +361,23 @@ Preencher Dados Complementares
     Wait For Elements State
     ...    ${CAMPO_NOME_SOCIAL_IDA}
     ...    visible
-    ...    timeout=60s
-
+    ...    timeout=${TIMEOUT_MUITO_LONGO}
 
     Fill Text
     ...    ${CAMPO_NOME_SOCIAL_IDA}
     ...    ${NOME_SOCIAL}
 
-
     Fill Text
     ...    ${CAMPO_DATA_NASCIMENTO_IDA}
     ...    ${DATA_NASCIMENTO}
-
 
     Fill Text
     ...    ${CAMPO_DATA_NASCIMENTO_VOLTA}
     ...    ${DATA_NASCIMENTO}
 
-
     Fill Text
     ...    ${CAMPO_EMAIL_IDA}
     ...    ${EMAIL_PASSAGEIRO}
-
 
     Fill Text
     ...    ${CAMPO_EMAIL_VOLTA}
@@ -453,80 +385,49 @@ Preencher Dados Complementares
 
 Preencher Documento
 
-    Log To Console    INICIANDO RG IDA
-
-
     Select Options By
     ...    ${SELECT_DOCUMENTO_IDA}
     ...    label
     ...    RG
 
-
-    Sleep    3s
-
+    Sleep    ${PAUSA_MEDIA}
 
     Wait For Elements State
     ...    ${CAMPO_NUMERO_DOCUMENTO_IDA}
     ...    visible
-    ...    timeout=120s
-
-
-    Log To Console    CAMPO RG IDA ENCONTRADO
-
+    ...    timeout=${TIMEOUT_MUITO_MUITO_LONGO}
 
     Fill Text
     ...    ${CAMPO_NUMERO_DOCUMENTO_IDA}
     ...    ${RG}
-
-
-    Log To Console    RG IDA PREENCHIDO
-
-
-
-    Log To Console    INICIANDO RG VOLTA
-
 
     Select Options By
     ...    ${SELECT_DOCUMENTO_VOLTA}
     ...    label
     ...    RG
 
-
-    Sleep    3s
-
+    Sleep    ${PAUSA_MEDIA}
 
     Wait For Elements State
     ...    ${CAMPO_NUMERO_DOCUMENTO_VOLTA}
     ...    visible
-    ...    timeout=120s
-
-
-    Log To Console    CAMPO RG VOLTA ENCONTRADO
-
+    ...    timeout=${TIMEOUT_MUITO_MUITO_LONGO}
 
     Fill Text
     ...    ${CAMPO_NUMERO_DOCUMENTO_VOLTA}
     ...    ${RG}
 
-
-    Log To Console    RG VOLTA PREENCHIDO
-
-
-
     ${cpfs}=    Get Elements
     ...    xpath=//input[@placeholder="Insira o CPF"]
 
-
     ${qtd}=    Get Length    ${cpfs}
 
-
     Log To Console    QTD CPF: ${qtd}
-
 
        Wait For Elements State
     ...    ${CAMPO_CPF_IDA}
     ...    visible
-    ...    timeout=60s
+    ...    timeout=${TIMEOUT_MUITO_LONGO}
 
     Click
     ...    ${CAMPO_CPF_IDA}
@@ -544,7 +445,7 @@ Preencher Documento
     Wait For Elements State
     ...    ${CAMPO_CPF_VOLTA}
     ...    visible
-    ...    timeout=60s
+    ...    timeout=${TIMEOUT_MUITO_LONGO}
 
     Click
     ...    ${CAMPO_CPF_VOLTA}
@@ -562,42 +463,26 @@ Preencher Documento
     Scroll To Element
     ...    ${CAMPO_CPF_VOLTA}
 
-    Sleep    3s
-
-
+    Sleep    ${PAUSA_MEDIA}
 
     Fill Text
     ...    ${CAMPO_TELEFONE_IDA}
     ...    ${TELEFONE}
 
-
     Fill Text
     ...    ${CAMPO_TELEFONE_VOLTA}
     ...    ${TELEFONE}
 
-
-    Fill Text
-    ...    ${CAMPO_EMAIL_IDA}
-    ...    ${EMAIL_PASSAGEIRO}
-
-
-    Fill Text
-    ...    ${CAMPO_EMAIL_VOLTA}
-    ...    ${EMAIL_PASSAGEIRO}
-
-
     Log To Console    DOCUMENTOS E DADOS COMPLETOS
-
 
 Validar Campos Preenchidos
 
     Wait For Elements State
     ...    ${BTN_SEGUIR_PAGAMENTO}
     ...    visible
-    ...    timeout=60s
+    ...    timeout=${TIMEOUT_MUITO_LONGO}
 
     Log    Botão pagamento encontrado
-
 
 Seguir Para Pagamento
 
@@ -612,17 +497,14 @@ Seguir Para Pagamento
     Log To Console    DISABLED: ${disabled}
     Log To Console    CLASS: ${classe}
 
-
     Run Keyword If
     ...    ${disabled} == ${True}
     ...    Verificar Campos Vazios
 
-
     Wait For Elements State
     ...    ${BTN_SEGUIR_PAGAMENTO}
     ...    enabled
-    ...    timeout=120s
-
+    ...    timeout=${TIMEOUT_MUITO_MUITO_LONGO}
 
     Click
     ...    ${BTN_SEGUIR_PAGAMENTO}
@@ -637,7 +519,6 @@ Verificar Campos Vazios
     ...    ${CAMPO_NOME_VOLTA}
     ...    value
 
-
     ${rg_ida}=    Get Attribute
     ...    ${CAMPO_NUMERO_DOCUMENTO_IDA}
     ...    value
@@ -645,7 +526,6 @@ Verificar Campos Vazios
     ${rg_volta}=    Get Attribute
     ...    ${CAMPO_NUMERO_DOCUMENTO_VOLTA}
     ...    value
-
 
     ${cpf_ida}=    Get Attribute
     ...    ${CAMPO_CPF_IDA}
@@ -655,7 +535,6 @@ Verificar Campos Vazios
     ...    ${CAMPO_CPF_VOLTA}
     ...    value
 
-
     ${email_ida}=    Get Attribute
     ...    ${CAMPO_EMAIL_IDA}
     ...    value
@@ -663,7 +542,6 @@ Verificar Campos Vazios
     ${email_volta}=    Get Attribute
     ...    ${CAMPO_EMAIL_VOLTA}
     ...    value
-
 
     Log To Console    NOME IDA: ${nome_ida}
     Log To Console    NOME VOLTA: ${nome_volta}
@@ -678,140 +556,104 @@ Verificar Campos Vazios
     Log To Console    EMAIL VOLTA: ${email_volta}
 
 Confirmar Compra
-    Wait For Elements State    ${CONFIRMAR_COMPRA}    visible    timeout=60s
+    Wait For Elements State    ${CONFIRMAR_COMPRA}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Scroll To Element          ${CONFIRMAR_COMPRA}
 
-
     Click                      ${CONFIRMAR_COMPRA}
-
 
     Wait For Load State        networkidle
 
+    Wait For Elements State    xpath=//body    visible    timeout=${TIMEOUT_LONGO}
 
-    Wait For Elements State    xpath=//body    visible    timeout=30s
-
-
-    Sleep                      20s
-
-
+    Sleep                      ${PAUSA_EXTRA_LONGA}
 
 Preencher Dados de Pagamento
     Log                        Iniciando preenchimento pagamento
 
-
-    Wait For Elements State    ${PREENCHER_DADOS_PAGAMENTO}    visible    timeout=60s
+    Wait For Elements State    ${PREENCHER_DADOS_PAGAMENTO}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Click                      ${PREENCHER_DADOS_PAGAMENTO}
 
     Fill Text                  ${PREENCHER_DADOS_PAGAMENTO}    ${CARTAO_TESTE}
 
+    Sleep                      ${PAUSA_MEDIA}
 
-    Sleep                      3s
-
-
-    Wait For Elements State    ${PREENCHER_DADOS_PAGAMENTO_ID}    visible    timeout=30s
+    Wait For Elements State    ${PREENCHER_DADOS_PAGAMENTO_ID}    visible    timeout=${TIMEOUT_LONGO}
 
     Click                      ${PREENCHER_DADOS_PAGAMENTO_ID}
 
     Fill Text                  ${PREENCHER_DADOS_PAGAMENTO_ID}    ${VALIDADE_TESTE}
 
+    Sleep                      ${PAUSA_MEDIA}
 
-    Sleep                      3s
-
-
-    Wait For Elements State    ${PREENCHER_DADOS_PAGAMENTO_CVV}    visible    timeout=30s
+    Wait For Elements State    ${PREENCHER_DADOS_PAGAMENTO_CVV}    visible    timeout=${TIMEOUT_LONGO}
 
     Click                      ${PREENCHER_DADOS_PAGAMENTO_CVV}
 
     Fill Text                  ${PREENCHER_DADOS_PAGAMENTO_CVV}    ${CVV_TESTE}
 
+    Sleep                      ${PAUSA_MEDIA}
 
-    Sleep                      3s
-
-
-    Wait For Elements State    ${PREENCHER_DADOS_PAGAMENTO_NAME}    visible    timeout=30s
+    Wait For Elements State    ${PREENCHER_DADOS_PAGAMENTO_NAME}    visible    timeout=${TIMEOUT_LONGO}
 
     Click                      ${PREENCHER_DADOS_PAGAMENTO_NAME}
 
     Fill Text                  ${PREENCHER_DADOS_PAGAMENTO_NAME}    ${NOME_CARTAO_TESTE}
 
-
-    Sleep                      3s
-
-
+    Sleep                      ${PAUSA_MEDIA}
 
 Finalizar Pagamento
-    Wait For Elements State    ${FINALIZAR_PAGAMENTO}    visible    timeout=60s
+    Wait For Elements State    ${FINALIZAR_PAGAMENTO}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Scroll To Element          ${FINALIZAR_PAGAMENTO}
 
-
-    Sleep                      3s
-
+    Sleep                      ${PAUSA_MEDIA}
 
     Click                      ${FINALIZAR_PAGAMENTO}
 
-
-    Sleep                      10s
-
+    Sleep                      ${PAUSA_MUITO_LONGA}
 
 Confirmar Pagamento Safrapay
-    Wait For Elements State    ${BTN_CONFIRMAR_SAFRAPAY}    visible    timeout=60s
+    Wait For Elements State    ${BTN_CONFIRMAR_SAFRAPAY}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Scroll To Element          ${BTN_CONFIRMAR_SAFRAPAY}
 
     Click                      ${BTN_CONFIRMAR_SAFRAPAY}
 
-    Sleep                      5s
+    Sleep                      ${PAUSA_LONGA}
 
-    Wait For Load State        networkidle    timeout=60s
-
+    Wait For Load State        networkidle    timeout=${TIMEOUT_MUITO_LONGO}
 
 Validar Nova Pagina
     ${URL_ATUAL}=    Get Url
 
     Log    URL atual: ${URL_ATUAL}
 
-
-    Wait For Elements State    xpath=//body    visible    timeout=60s
-
-
+    Wait For Elements State    xpath=//body    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
 Continuar Na Pagina De Viagens
-    Wait For Elements State    ${CONTINUAR_PAGINA}    visible    timeout=60s
+    Wait For Elements State    ${CONTINUAR_PAGINA}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Scroll To Element          ${CONTINUAR_PAGINA}
 
-
     Click                      ${CONTINUAR_PAGINA}
 
-
-    Sleep                      10s
-
-
-    Sleep                      300s
-
-
+    Sleep                      ${PAUSA_MUITO_LONGA}
 
 Validar Proxima Pagina
     ${URL_ATUAL}=    Get Url
 
     Log    URL atual: ${URL_ATUAL}
 
-
-    Wait For Elements State    ${VALIDAR_PAGINA}    visible    timeout=60s
-
+    Wait For Elements State    ${VALIDAR_PAGINA}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Should Contain             ${URL_ATUAL}    /travels
 
-
-
 Fechar Modal PDF
-    Wait For Elements State    ${FECHAR_MODAL}    visible    timeout=60s
+    Wait For Elements State    ${FECHAR_MODAL}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Click                      ${FECHAR_MODAL}
 
-
-    Sleep                      3s
+    Sleep                      ${PAUSA_MEDIA}
     

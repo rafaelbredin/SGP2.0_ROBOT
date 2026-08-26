@@ -1,45 +1,22 @@
 ﻿*** Settings ***
-Documentation    Keywords para o fluxo de consulta e remarcacao de passagens
-...              (menu lateral, busca por localizador, listagem, remarcacao,
-...              escolha de assentos, pagamento e validacoes).
+Documentation    Keywords para o fluxo de remarcacao de passagens (remarcacao,
+...              escolha de assentos, pagamento e validacoes). Navegacao e
+...              busca na tela "Minhas Viagens" ficam em MinhasViagensPage.resource.
 Library          Browser
 Library          String
 Library          Collections
+Resource         ../variables.robot
+Resource         MinhasViagensPage.resource
 
 
 
 *** Variables ***
 
-# --- URLs ---
-${URL_MINHAS_VIAGENS}               https://tremdepassageiros-pv-qa.valeglobal.net/travels
-
-# --- Timeouts padronizados ---
-${TIMEOUT_VERIFICACAO_DATA}         10s
-${TIMEOUT_MUITO_CURTO}              8s
-${TIMEOUT_CURTO}                    15s
-${TIMEOUT_MEDIO}                    20s
-${TIMEOUT_LONGO}                    30s
-${TIMEOUT_MUITO_LONGO}              60s
-
-# --- Pausas padronizadas ---
-${PAUSA_CURTA}                      1s
-${PAUSA_PADRAO}                     2s
-${PAUSA_LONGA}                      5s
-${PAUSA_MUITO_LONGA}                10s
-
-# --- Menu lateral ---
-${BTN_MENU_LATERAL}                 xpath=//img[@alt="Abrir menu lateral"]
-${OPCAO_CONSULTAR_PASSAGENS}        xpath=//span[normalize-space(.)="Consultar Passagens"]
-
 # --- Tela "Minhas Viagens" ---
-${CAMPO_LOCALIZADOR}                xpath=//input[@placeholder="Localizador ou Nº Bilhete"]
-${BTN_BUSCAR}                       xpath=//button[normalize-space(.)="Buscar"]
-${TITULO_MINHAS_VIAGENS}            xpath=//h1[normalize-space(.)="Minhas Viagens" or contains(normalize-space(.),"Minhas Viagens")]
 ${STATUS_LINHA_LISTAGEM}            xpath=(//div[contains(@class,"YIJlV")])
 
 # --- Tela de Detalhes da Passagem ---
 ${BTN_REMARCAR}                     xpath=//button[.//span[normalize-space(.)="Remarcar"]]
-${LOCALIZADOR_EXIBIDO}              xpath=//span[contains(@class,"sc-iYrLis") and starts-with(normalize-space(text()),"SGP")]
 
 # --- Tela "Remarcar Passagens" (selecao de data) ---
 ${DROPDOWN_SELECIONE_DATA}          xpath=//span[@class="text" and normalize-space(.)="Selecione"]
@@ -59,55 +36,8 @@ ${ICONE_FECHAR_MODAL}               xpath=//span[contains(@class,"material-icons
 *** Keywords ***
 
 # ==========================================================
-# Navegacao
-# ==========================================================
-
-Abrir Menu Lateral
-    Wait For Elements State    ${BTN_MENU_LATERAL}    visible    timeout=${TIMEOUT_LONGO}
-    Click                      ${BTN_MENU_LATERAL}
-    Sleep                      ${PAUSA_CURTA}
-
-
-Ir Para Consultar Passagens
-    Abrir Menu Lateral
-
-    Wait For Elements State    ${OPCAO_CONSULTAR_PASSAGENS}    visible    timeout=${TIMEOUT_LONGO}
-    Click                      ${OPCAO_CONSULTAR_PASSAGENS}
-
-    Wait For Elements State    ${CAMPO_LOCALIZADOR}    visible    timeout=${TIMEOUT_LONGO}
-    Sleep                      ${PAUSA_PADRAO}
-
-
-Voltar Para Listagem De Viagens
-    [Documentation]    Navega diretamente para a tela "Minhas Viagens" via URL
-    ...                e aguarda o campo de busca ficar visivel. Usado para
-    ...                reiniciar a listagem durante tentativas sucessivas.
-    Go To    ${URL_MINHAS_VIAGENS}
-    Wait For Elements State    ${CAMPO_LOCALIZADOR}    visible    timeout=${TIMEOUT_CURTO}
-    Sleep    ${PAUSA_PADRAO}
-
-
-# ==========================================================
 # Busca / Listagem de passagens
 # ==========================================================
-
-Buscar Passagem Por Localizador
-    [Arguments]    ${localizador}
-
-    Fill Text    ${CAMPO_LOCALIZADOR}    ${localizador}
-    Click        ${BTN_BUSCAR}
-    Sleep        ${PAUSA_PADRAO}
-
-
-Abrir Detalhes Da Primeira Passagem Disponivel
-    ${xpath_botao}=    Set Variable
-    ...    xpath=(//button[@title="Ver detalhes" and not(@disabled)])[1]
-
-    Wait For Elements State    ${xpath_botao}    visible    timeout=${TIMEOUT_LONGO}
-    Click                      ${xpath_botao}
-
-    Wait For Elements State    ${BTN_REMARCAR}    visible    timeout=${TIMEOUT_LONGO}
-
 
 Abrir Detalhes De Passagem Remarcavel
     [Documentation]    Percorre a listagem de passagens (ate 10 tentativas) procurando
@@ -190,16 +120,6 @@ Abrir Detalhes De Passagem Remarcavel
     Fail    Nenhuma passagem remarcavel (status valido + botao habilitado + data disponivel) foi encontrada
 
 
-Capturar Localizador Da Passagem
-    Wait For Elements State    ${LOCALIZADOR_EXIBIDO}    visible    timeout=${TIMEOUT_CURTO}
-
-    ${localizador}=    Get Text    ${LOCALIZADOR_EXIBIDO}
-
-    Log To Console    LOCALIZADOR CAPTURADO: ${localizador}
-
-    RETURN    ${localizador}
-
-
 # ==========================================================
 # Fluxo de Remarcacao
 # ==========================================================
@@ -217,7 +137,7 @@ Verificar Se Ha Data Disponivel Para Remarcacao
     ...                sinal de que a passagem nao tem data disponivel.
 
     ${data_disponivel}=    Run Keyword And Return Status
-    ...    Wait For Elements State    ${DROPDOWN_SELECIONE_DATA}    visible    timeout=${TIMEOUT_VERIFICACAO_DATA}
+    ...    Wait For Elements State    ${DROPDOWN_SELECIONE_DATA}    visible    timeout=${TIMEOUT_PADRAO}
 
     Log To Console    Data disponivel para remarcacao? ${data_disponivel}
 
@@ -281,13 +201,6 @@ Clicar Gerar Passagem
 # ==========================================================
 # Validacoes
 # ==========================================================
-
-Validar Retorno Para Minhas Viagens
-    Wait For Elements State    ${TITULO_MINHAS_VIAGENS}    visible    timeout=${TIMEOUT_MUITO_LONGO}
-
-    ${url}=    Get Url
-    Should Contain    ${url}    /travels
-
 
 Fechar Modal Pagamento Confirmado
     [Documentation]    Fecha o modal de confirmação (pago ou gratuito).

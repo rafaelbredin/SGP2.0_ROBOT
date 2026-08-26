@@ -19,7 +19,7 @@ Login Com Sucesso
     Wait For Load State    networkidle
     Fazer Login    ${EMAIL}    ${PASSWORD}
     Wait For Load State    networkidle    timeout=${TIMEOUT}
-    Get Url    ==    https://tremdepassageiros-pv-qa.valeglobal.net/
+    Get Url    ==    ${BASE_URL}/
     Get Element    ${COMPRA_HEADING}
     
 Login Com Email Invalido
@@ -28,9 +28,9 @@ Login Com Email Invalido
     Fazer Login    ${email_invalido}     ${PASSWORD}
     Wait For Elements State    ${erro_email_invalido}    
     
-Login Com Email Invalido
+Login Com Email Vazio
     New Page       ${BASE_URL}
     Wait For Load State    networkidle
     Fazer Login    ${email_vazio}      ""
-    Wait For Elements State    ${erro_email_invalido}    
+    Wait For Elements State    ${erro_email_invalido}
     

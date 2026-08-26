@@ -233,7 +233,7 @@ O script `run_tests.sh`, na raiz do projeto, ativa o venv, carrega o `.env` e ro
 
 ```bash
 ./run_tests.sh tests/login_test.robot
-./run_tests.sh tests/comprar_passar_test.robot
+./run_tests.sh tests/comprar_passagem_test.robot
 ```
 
 **Rodar um teste específico** (pelo nome do caso, dentro de um arquivo):
@@ -265,7 +265,7 @@ O script `run_tests.sh`, na raiz do projeto, ativa o venv, carrega o `.env` e ro
 
 ```powershell
 .\run_tests.ps1 tests/login_test.robot
-.\run_tests.ps1 tests/comprar_passar_test.robot
+.\run_tests.ps1 tests/comprar_passagem_test.robot
 ```
 
 **Rodar um teste específico:**
@@ -312,11 +312,23 @@ start results\report.html     # Windows
 ```
 SGP2.0_ROBOT/
 ├── resources/
-│   ├── variables.robot
+│   ├── variables.robot          # config global: URL base, browser, timeouts/pausas padronizados
+│   ├── massa_teste.robot        # massa de dados (passageiro, cartão de teste, login inválido)
 │   └── pages/
-│       └── LoginPage.resource
+│       ├── LoginPage.resource
+│       ├── MinhasViagensPage.resource     # page object compartilhado (menu, busca, listagem)
+│       ├── ComprarPassagemPage.resource
+│       ├── ComprarPassagemFluxo.resource
+│       ├── CancelarPassagemPage.resource
+│       ├── CancelarPassagemFluxo.resource
+│       ├── RemarcarPassagemPage.resource
+│       ├── RemarcarPassagemFluxo.resource
+│       └── PagamentoPage.resource
 ├── tests/
-│   └── login_test.robot
+│   ├── login_test.robot
+│   ├── comprar_passagem_test.robot
+│   ├── cancelar_passagem_test.robot
+│   └── remarcar_passagem_test.robot
 ├── results/          # gerado após execução (ignorado pelo Git)
 ├── venv/             # ambiente virtual (ignorado pelo Git)
 ├── .env               # credenciais locais (ignorado pelo Git, ver .env.example)

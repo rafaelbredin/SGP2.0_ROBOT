@@ -1,8 +1,9 @@
 *** Settings ***
 Library    Browser
+Resource   ../variables.robot
 
 *** Variables ***
-${URL_LOGIN}          https://tremdepassageiros-pv-qa.valeglobal.net/login
+${URL_LOGIN}          ${BASE_URL}/login
 ${CAMPO_EMAIL}        id=signInName
 ${CAMPO_SENHA}        id=password
 ${BTN_ENTRAR}         id=next
@@ -18,24 +19,24 @@ Abrir Sistema
 
 Fechar Modal Inicial
     ${status}=    Run Keyword And Return Status
-    ...    Wait For Elements State    ${BTN_OK}    visible    timeout=10s
+    ...    Wait For Elements State    ${BTN_OK}    visible    timeout=${TIMEOUT_PADRAO}
     IF    ${status}
         Click    ${BTN_OK}
-        Sleep    1s
+        Sleep    ${PAUSA_CURTA}
     END
 
 Fazer Login
     [Arguments]    ${email}=%{PV_EMAIL}    ${senha}=%{PV_PASSWORD}
-    Wait For Elements State    ${BTN_ENTRAR_INICIAL}    visible    timeout=15s
+    Wait For Elements State    ${BTN_ENTRAR_INICIAL}    visible    timeout=${TIMEOUT_CURTO}
     Click                       ${BTN_ENTRAR_INICIAL}
-    Sleep                       2s
+    Sleep                       ${PAUSA_PADRAO}
     ${precisa_login}=    Run Keyword And Return Status
-    ...    Wait For Elements State    ${CAMPO_EMAIL}    visible    timeout=8s
+    ...    Wait For Elements State    ${CAMPO_EMAIL}    visible    timeout=${TIMEOUT_MUITO_CURTO}
     IF    ${precisa_login}
         Fill Text    ${CAMPO_EMAIL}    ${email}
         Fill Text    ${CAMPO_SENHA}    ${senha}
         Click         ${BTN_ENTRAR}
-        Sleep         3s
+        Sleep         ${PAUSA_MEDIA}
     ELSE
         Log To Console    Sessao ja autenticada - pulando formulario de login
     END
