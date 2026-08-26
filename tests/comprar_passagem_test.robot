@@ -1,5 +1,5 @@
 *** Settings ***
-Resource    ../resources/pages/ComprarPassagemFluxo.resource
+Resource    ../resources/fluxos/ComprarPassagemFluxo.resource
 
 Suite Setup       New Browser    ${BROWSER}    headless=${HEADLESS}
 Suite Teardown    Close Browser

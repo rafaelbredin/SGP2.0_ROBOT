@@ -4,9 +4,9 @@ Documentation    Fluxo de negocio completo de remarcacao de passagem: login,
 ...              data/assento, pagamento (quando aplicavel) e validacao de
 ...              retorno.
 Library          Browser
-Resource         LoginPage.resource
-Resource         RemarcarPassagemPage.resource
-Resource         PagamentoPage.resource
+Resource         ../pages/LoginPage.resource
+Resource         ../pages/RemarcarPassagemPage.resource
+Resource         ../pages/PagamentoPage.resource
 
 
 

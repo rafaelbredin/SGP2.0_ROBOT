@@ -1,5 +1,5 @@
 *** Settings ***
-Resource    ../resources/pages/RemarcarPassagemFluxo.resource
+Resource    ../resources/fluxos/RemarcarPassagemFluxo.resource
 
 Suite Teardown    Close Browser
 

@@ -314,16 +314,17 @@ SGP2.0_ROBOT/
 ├── resources/
 │   ├── variables.robot          # config global: URL base, browser, timeouts/pausas padronizados
 │   ├── massa_teste.robot        # massa de dados (passageiro, cartão de teste, login inválido)
-│   └── pages/
-│       ├── LoginPage.resource
-│       ├── MinhasViagensPage.resource     # page object compartilhado (menu, busca, listagem)
-│       ├── ComprarPassagemPage.resource
+│   ├── pages/                   # locators + keywords de cada tela (page objects)
+│   │   ├── LoginPage.resource
+│   │   ├── MinhasViagensPage.resource     # page object compartilhado (menu, busca, listagem)
+│   │   ├── ComprarPassagemPage.resource
+│   │   ├── CancelarPassagemPage.resource
+│   │   ├── RemarcarPassagemPage.resource
+│   │   └── PagamentoPage.resource
+│   └── fluxos/                  # orquestracao dos fluxos de negocio ponta a ponta
 │       ├── ComprarPassagemFluxo.resource
-│       ├── CancelarPassagemPage.resource
 │       ├── CancelarPassagemFluxo.resource
-│       ├── RemarcarPassagemPage.resource
-│       ├── RemarcarPassagemFluxo.resource
-│       └── PagamentoPage.resource
+│       └── RemarcarPassagemFluxo.resource
 ├── tests/
 │   ├── login_test.robot
 │   ├── comprar_passagem_test.robot

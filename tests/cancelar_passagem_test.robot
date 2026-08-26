@@ -1,5 +1,5 @@
 *** Settings ***
-Resource    ../resources/pages/CancelarPassagemFluxo.resource
+Resource    ../resources/fluxos/CancelarPassagemFluxo.resource
 
 Suite Teardown    Close Browser
 

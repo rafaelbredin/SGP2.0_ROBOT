@@ -1,7 +1,7 @@
 *** Settings ***
-Resource    LoginPage.resource
-Resource    CancelarPassagemPage.resource
-Resource    PagamentoPage.resource
+Resource    ../pages/LoginPage.resource
+Resource    ../pages/CancelarPassagemPage.resource
+Resource    ../pages/PagamentoPage.resource
 
 
 *** Keywords ***

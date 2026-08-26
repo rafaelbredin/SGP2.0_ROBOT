@@ -5,8 +5,8 @@ Documentation    Fluxo de negocio completo de compra de passagem: login,
 ...              listagem de viagens.
 Library          Browser
 Resource         ../variables.robot
-Resource         LoginPage.resource
-Resource         ComprarPassagemPage.resource
+Resource         ../pages/LoginPage.resource
+Resource         ../pages/ComprarPassagemPage.resource
 
 
 *** Keywords ***
