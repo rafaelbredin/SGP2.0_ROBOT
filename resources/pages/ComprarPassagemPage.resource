@@ -2,6 +2,7 @@
 Library    Browser
 Library    String
 Library    Collections
+Resource   ../massa_teste.robot
 
 
 *** Variables ***
@@ -110,23 +111,6 @@ ${CONFIRMAR_COMPRA}                 xpath=//button[contains(normalize-space(.),"
 
 ${BTN_CONFIRMAR_SAFRAPAY}           xpath=//button[contains(@class,"confirmation-btn") and normalize-space(.)="Confirmar"]
 
-# Massa dados
-${NOME_SOCIAL}                      Teste
-
-${DATA_NASCIMENTO}                  01/01/1970
-
-${RG}                               15875698422
-
-${CPF}                              59950907128
-
-${TELEFONE}                         33984044879
-
-${NOME_PASSAGEIRO}                  RF AUTOMAÇÃO 256465
-
-${EMAIL}                            teste@gmail.com
-
-
-
 # Pagamento
 ${PREENCHER_DADOS_PAGAMENTO}        xpath=//*[@id="card_number"]
 
@@ -135,14 +119,6 @@ ${PREENCHER_DADOS_PAGAMENTO_ID}     xpath=//*[@id="card_validity"]
 ${PREENCHER_DADOS_PAGAMENTO_CVV}    xpath=//*[@id="card_cvv"]
 
 ${PREENCHER_DADOS_PAGAMENTO_NAME}   xpath=//*[@id="card_name"]
-
-${CARTAO_TESTE}                     5502 0937 6992 1690
-
-${VALIDADE_TESTE}                   12/30
-
-${CVV_TESTE}                        123
-
-${NOME_CARTAO_TESTE}                CLIENTE TESTE
 
 
 # Finalização
@@ -416,7 +392,7 @@ Gerar Massa De Dados Aleatoria
 
     Set Test Variable    ${NOME_PASSAGEIRO}    ${nome}
 
-    Set Test Variable    ${EMAIL}              ${email}
+    Set Test Variable    ${EMAIL_PASSAGEIRO}              ${email}
 
     Set Test Variable    ${RG}                 ${rg}
 
@@ -468,12 +444,12 @@ Preencher Dados Complementares
 
     Fill Text
     ...    ${CAMPO_EMAIL_IDA}
-    ...    ${EMAIL}
+    ...    ${EMAIL_PASSAGEIRO}
 
 
     Fill Text
     ...    ${CAMPO_EMAIL_VOLTA}
-    ...    ${EMAIL}
+    ...    ${EMAIL_PASSAGEIRO}
 
 Preencher Documento
 
@@ -602,12 +578,12 @@ Preencher Documento
 
     Fill Text
     ...    ${CAMPO_EMAIL_IDA}
-    ...    ${EMAIL}
+    ...    ${EMAIL_PASSAGEIRO}
 
 
     Fill Text
     ...    ${CAMPO_EMAIL_VOLTA}
-    ...    ${EMAIL}
+    ...    ${EMAIL_PASSAGEIRO}
 
 
     Log To Console    DOCUMENTOS E DADOS COMPLETOS

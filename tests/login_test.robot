@@ -1,6 +1,7 @@
 *** Settings ***
 Library           Browser
 Resource          ../resources/variables.robot
+Resource          ../resources/massa_teste.robot
 Resource          ../resources/pages/LoginPage.resource
 
 Suite Setup       New Browser    ${BROWSER}    headless=${HEADLESS}
@@ -9,9 +10,7 @@ Suite Teardown    Close Browser
 *** Variables ***
 ${EMAIL}      %{PV_EMAIL}
 ${PASSWORD}   %{PV_PASSWORD}
-${email_invalido}      qualquer coisa
 ${erro_email_invalido}      text=Não conseguimos encontrar sua conta.
-${email_vazio}      ""
 
 *** Test Cases ***
 

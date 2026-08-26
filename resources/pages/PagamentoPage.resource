@@ -1,5 +1,6 @@
 *** Settings ***
 Library    Browser
+Resource   ../massa_teste.robot
 
 *** Variables ***
 ${CAMPO_NUMERO_CARTAO}      id=card_number
@@ -8,11 +9,6 @@ ${CAMPO_CVV}                id=card_cvv
 ${CAMPO_NOME_CARTAO}        id=card_name
 ${BTN_CONTINUAR_PAGAMENTO}  xpath=//button[contains(normalize-space(.),"Continuar")]
 ${BTN_CONFIRMAR_PAGAMENTO}  xpath=//button[contains(@class,"confirmation-btn") and normalize-space(.)="Confirmar"]
-
-${NUMERO_CARTAO_TESTE}      5502 0937 6992 1690
-${VALIDADE_CARTAO_TESTE}    12/32
-${CVV_CARTAO_TESTE}         123
-${NOME_CARTAO_TESTE}        CLIENTE TESTE
 
 
 *** Keywords ***
