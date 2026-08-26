@@ -1,6 +1,6 @@
 # SGP2.0 Robot - Testes Automatizados
 
-Projeto de testes automatizados utilizando **Robot Framework** com a biblioteca **Browser** (baseada em Playwright).
+Projeto de testes automatizados utilizando **Robot Framework** com a biblioteca **Browser**.
 
 ## Índice
 
