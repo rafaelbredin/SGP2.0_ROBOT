@@ -3,8 +3,6 @@ Library    Browser
 
 *** Variables ***
 ${URL_LOGIN}          https://tremdepassageiros-pv-qa.valeglobal.net/login
-${EMAIL_LOGIN}        rafaelbreder10@gmail.com
-${SENHA_LOGIN}        Vaisefude01@
 ${CAMPO_EMAIL}        id=signInName
 ${CAMPO_SENHA}        id=password
 ${BTN_ENTRAR}         id=next
@@ -27,7 +25,7 @@ Fechar Modal Inicial
     END
 
 Fazer Login
-    [Arguments]    ${email}=${EMAIL_LOGIN}    ${senha}=${SENHA_LOGIN}
+    [Arguments]    ${email}=%{PV_EMAIL}    ${senha}=%{PV_PASSWORD}
     Wait For Elements State    ${BTN_ENTRAR_INICIAL}    visible    timeout=15s
     Click                       ${BTN_ENTRAR_INICIAL}
     Sleep                       2s
