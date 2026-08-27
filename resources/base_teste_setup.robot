@@ -1,7 +1,7 @@
 *** Settings ***
 Library     Browser
 Resource    variables.robot
-Resource    ../pages/LoginPage.resources
+Resource    pages/LoginPage.resource
 
 *** Variables ***
 ${EMAIL}      %{PV_EMAIL}
@@ -10,6 +10,7 @@ ${PASSWORD}   %{PV_PASSWORD}
 *** Keywords ***
 
 Fazer Login
+    New Browser    ${BROWSER}    headless=${HEADLESS}
     New Page       ${BASE_URL}
     Wait For Load State    networkidle
     Click    ${BTN_OK}
