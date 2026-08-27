@@ -26,7 +26,7 @@ Fechar Modal Inicial
         Sleep    ${PAUSA_CURTA}
     END
 
-Fazer Login
+Preencher Credenciais
     [Arguments]    ${email}=%{PV_EMAIL}    ${senha}=%{PV_PASSWORD}
     Wait For Elements State    ${BTN_ENTRAR_INICIAL}    visible    timeout=${TIMEOUT_CURTO}
     Click                       ${BTN_ENTRAR_INICIAL}
