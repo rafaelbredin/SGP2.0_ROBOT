@@ -22,4 +22,6 @@ ${CVV_CARTAO_TESTE}                 123
 
 # --- Dados inválidos para testes negativos de login ---
 ${email_invalido}                   qualquer coisa
-${email_vazio}                      ""
+${email_vazio}                      ${EMPTY}
+${senha_invalida}                   qualquer coisa
+${senha_vazia}                      ${EMPTY}
