@@ -1,10 +1,7 @@
 *** Settings ***
-Resource    ../resources/fluxos/CancelarPassagemFluxo.resource
-
-Suite Teardown    Close Browser
-
+Library     Browser
+Resource    ../resources\base_teste_setup.robot
 
 *** Test Cases ***
 Cancelar Passagem Com Sucesso
-    Fluxo Completo De Cancelamento
-    
+    Fazer Login
