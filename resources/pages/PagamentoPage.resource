@@ -4,12 +4,12 @@ Resource   ../variables.robot
 Resource   ../massa_teste.robot
 
 *** Variables ***
-${CAMPO_NUMERO_CARTAO}      id=card_number
-${CAMPO_VALIDADE}           id=card_validity
-${CAMPO_CVV}                id=card_cvv
-${CAMPO_NOME_CARTAO}        id=card_name
-${BTN_CONTINUAR_PAGAMENTO}  xpath=//button[contains(normalize-space(.),"Continuar")]
-${BTN_CONFIRMAR_PAGAMENTO}  xpath=//button[contains(@class,"confirmation-btn") and normalize-space(.)="Confirmar"]
+${CAMPO_NUMERO_CARTAO}      //*[@id="_r_4_"]
+${CAMPO_VALIDADE}           //*[@id="_r_6_"]
+${CAMPO_CVV}                //*[@id="_r_7_"]
+${CAMPO_NOME_CARTAO}        //*[@id="_r_5_"]
+${BTN_CONTINUAR_PAGAMENTO}  //*[@id="root"]/div[1]/main/div/div[1]/div/section/div[2]/button/span
+${BTN_CONFIRMAR_PAGAMENTO}  //*[@id="root"]/div[1]/main/div/div[1]/div/section/div[4]/button/span
 
 
 *** Keywords ***
@@ -17,19 +17,14 @@ ${BTN_CONFIRMAR_PAGAMENTO}  xpath=//button[contains(@class,"confirmation-btn") a
 Preencher Dados Do Cartao De Teste
     Wait For Elements State    ${CAMPO_NUMERO_CARTAO}    visible    timeout=${TIMEOUT_LONGO}
 
-    Fill Text    ${CAMPO_NUMERO_CARTAO}    ${NUMERO_CARTAO_TESTE}
-    Fill Text    ${CAMPO_VALIDADE}         ${VALIDADE_CARTAO_TESTE}
-    Fill Text    ${CAMPO_CVV}              ${CVV_CARTAO_TESTE}
+    Fill Text    ${CAMPO_NUMERO_CARTAO}    ${CARTAO_VISA_TESTE}
+    Fill Text    ${CAMPO_VALIDADE}         ${VALIDADE_TESTE}
+    Fill Text    ${CAMPO_CVV}              ${CVV_TESTE}
     Fill Text    ${CAMPO_NOME_CARTAO}      ${NOME_CARTAO_TESTE}
-
-    Sleep    ${PAUSA_CURTA}
-
 
 Confirmar Pagamento
     Wait For Elements State    ${BTN_CONTINUAR_PAGAMENTO}    enabled    timeout=${TIMEOUT_CURTO}
     Click                      ${BTN_CONTINUAR_PAGAMENTO}
-    Sleep    ${PAUSA_MEDIA}
 
     Wait For Elements State    ${BTN_CONFIRMAR_PAGAMENTO}    visible    timeout=${TIMEOUT_CURTO}
     Click                      ${BTN_CONFIRMAR_PAGAMENTO}
-    Sleep    ${PAUSA_MUITO_LONGA}

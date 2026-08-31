@@ -1,10 +1,11 @@
 *** Settings ***
-Resource    ../resources/fluxos/ComprarPassagemFluxo.resource
-
-Suite Setup       New Browser    ${BROWSER}    headless=${HEADLESS}
-Suite Teardown    Close Browser
-
+Library     Browser
+Resource    ../resources/pages/ComprarPassagemPage.resource
+Resource    ../resources/base_teste_setup.robot
 
 *** Test Cases ***
-Comprar Passagem
-    Fluxo Completo De Compra
+Comprar Passagem - Ida
+    Fazer Login
+    Preencher Campos de Viagem - Ida - EFC - Tarifa Normal
+    # Validar Campos Preenchidos
+    # Seguir Para Pagamento

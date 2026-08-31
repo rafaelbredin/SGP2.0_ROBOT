@@ -18,7 +18,8 @@ ${BTN_CANCELAR}                     xpath=//span[normalize-space(.)="Cancelar"]
 ${INPUT_JUSTIFICATIVA}              xpath=//input[@id="justificativa-cancelamento"]
 ${OPCAO_JUSTIFICATIVA_PESSOAL}      xpath=//*[normalize-space(text())="Desistência por motivos pessoais"]
 ${BTN_CONFIRMAR_CANCELAMENTO}       xpath=//button[contains(normalize-space(.),"Confirmar Cancelamento de Passagens")]
-
+${BTN_VER_DETALHES}                 xpath=(//button[@title="Ver detalhes" and not(@disabled)])[1]
+${BTN_VER_DETALHES_DINAMICO}        //button[@title="Ver detalhes" and not(@disabled)]
 
 *** Keywords ***
 
@@ -35,21 +36,18 @@ Abrir Detalhes De Passagem Cancelavel
     FOR    ${indice}    IN RANGE    1    11
 
         # Garante que a listagem já carregou pelo menos um botão habilitado
-        Wait For Elements State
-        ...    xpath=(//button[@title="Ver detalhes" and not(@disabled)])[1]
-        ...    visible    timeout=${TIMEOUT_MEDIO}
+        Wait For Elements State    ${BTN_VER_DETALHES}   visible    timeout=${TIMEOUT_MEDIO}
 
-        ${xpath_botao}=    Set Variable
-        ...    xpath=(//button[@title="Ver detalhes" and not(@disabled)])[${indice}]
+        ${botao_clicavel} =    Set Variable    xpath=(${BTN_VER_DETALHES_DINAMICO})[${indice}]
 
-        ${existe}=    Get Element Count    ${xpath_botao}
+        ${existe}=    Get Element Count    ${botao_clicavel}
         Log To Console    TENTATIVA ${indice} - Botoes disponiveis encontrados: ${existe}
 
         IF    ${existe} == 0
             BREAK
         END
 
-        Click    ${xpath_botao}
+        Click    ${botao_clicavel}
         Wait For Elements State    ${BTN_CANCELAR}    visible    timeout=${TIMEOUT_CURTO}
 
         ${estados}=    Get Element States    ${BTN_CANCELAR}
@@ -75,7 +73,6 @@ Abrir Detalhes De Passagem Cancelavel
 
 Iniciar Cancelamento
     Click    ${BTN_CANCELAR}
-    Sleep    ${PAUSA_PADRAO}
 
 
 Selecionar Justificativa - Motivos Pessoais
@@ -92,7 +89,6 @@ Selecionar Justificativa - Motivos Pessoais
 Confirmar Cancelamento
     Wait For Elements State    ${BTN_CONFIRMAR_CANCELAMENTO}    enabled    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_CONFIRMAR_CANCELAMENTO}
-    Sleep    ${PAUSA_LONGA}
 
 
 # ==========================================================
