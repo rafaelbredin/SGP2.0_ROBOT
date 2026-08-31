@@ -138,21 +138,26 @@ Fechar Modal De Boas Vindas
         Log To Console    Nenhum modal de boas-vindas apareceu — seguindo o fluxo
     END
 
+
 Limpar Selecoes
     Wait For Elements State    ${BTN_LIMPAR_SELECOES}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_LIMPAR_SELECOES}
+
 
 Selecionar Tipo de Viagem - Ida
     Wait For Elemnets State    ${BTN_VIAGEM_IDA}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_VIAGEM_IDA}    visible    timeout=${TIMEOUT_LONGO}
 
+
 Selecionar Tipo de Viagem - Ida e Volta
     Wait For Elements State    ${BTN_VIAGEM_IDA_VOLTA}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_VIAGEM_IDA_VOLTA}
 
+
 Selecionar Ferrovia - EFC
     Wait For Elements State    ${OPCAO_FERROVIA_EFC}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${OPCAO_FERROVIA_EFC}
+
 
 Selecionar Origem e Destino
     Click                      ${CAMPO_ORIGEM}
@@ -166,6 +171,7 @@ Selecionar Origem e Destino
     Wait For Elements State    ${CIDADE_DESTINO}    visible    timeout=${TIMEOUT_LONGO}
 
     Click                      ${CIDADE_DESTINO}
+
 
 Selecionar Data da Viagem
 
@@ -186,7 +192,8 @@ Selecionar Data da Viagem
     Wait For Elements State    ${DATA_VOLTA_DISPONIVEL}    visible    timeout=${TIMEOUT_LONGO}
 
     Click    ${DATA_VOLTA_DISPONIVEL}
-    
+
+
 Selecionar Tipo de Passagem - Tarifa Normal
     Wait For Elements State    ${BTN_TIPO_PASSAGEM}    enabled    timeout=${TIMEOUT_MUITO_LONGO}
     Click                      ${BTN_TIPO_PASSAGEM}
@@ -201,6 +208,7 @@ Selecionar Tipo de Passagem - Tarifa Normal
     Click                      ${BTN_CONFIRMAR_PASSAGEIROS}
 
     Wait For Elements State    ${BTN_CONFIRMAR_PASSAGEIROS}    hidden    timeout=${TIMEOUT_LONGO}
+
 
 Selecionar Tipo de Passagem - Tarifa Normal - Volta
     Wait For Elements State    ${BTN_TIPO_PASSAGEM_VOLTA}    enabled    timeout=${TIMEOUT_MUITO_LONGO}
@@ -223,6 +231,7 @@ Selecionar Tipo de Passagem - Tarifa Normal - Volta
 
     Wait For Elements State    ${BTN_CONFIRMAR_PASSAGEIROS_VOLTA}    hidden    timeout=${TIMEOUT_LONGO}
 
+
 Seguir Para a Escolha de Assentos
 
     Wait For Elements State    ${BTN_SEGUIR_ESCOLHA_ASSENTOS}    visible    timeout=${TIMEOUT_MUITO_MUITO_LONGO}
@@ -235,11 +244,13 @@ Seguir Para a Escolha de Assentos
 
     Click    ${BTN_CONCORDAR_TERMOS}
 
+
 Selecionar Assento Disponivel
 
     Wait For Elements State    xpath=//span[@aria-current="page" and contains(normalize-space(.),"Ida")]    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Click    xpath=(//span[@aria-current="page" and contains(normalize-space(.),"Ida")]/following::span[@role="button" and @tabindex="0"])[1]
+
 
 Selecionar Assento Volta
 
@@ -254,6 +265,7 @@ Selecionar Assento Volta
 
     Click    ${assentos_volta}[0]
 
+
 Preencher Campos de Viagem - Ida - EFC - Tarifa Normal
     
     Limpar Selecoes
@@ -267,6 +279,7 @@ Preencher Campos de Viagem - Ida - EFC - Tarifa Normal
     Selecionar Data da Viagem
 
     Selecionar Tipo de Passagem - Tarifa Normal
+
 
 Preencher Campos de Viagem - Ida e Volta - EFC - Tarifa Normal
 
@@ -296,6 +309,7 @@ Preencher Campos de Viagem - Ida e Volta - EFC - Tarifa Normal
 
     Preencher Dados Complementares
 
+
 Preencher Dados do Passageiro
 
     Wait For Elements State    ${CAMPO_NOME_IDA}    visible    timeout=${TIMEOUT_MUITO_MUITO_LONGO}
@@ -307,6 +321,7 @@ Preencher Dados do Passageiro
     Fill Text    ${CAMPO_NOME_VOLTA}    ${NOME_PASSAGEIRO}
 
     Log To Console    NOMES PREENCHIDOS
+
 
 Preencher Dados Complementares
 
@@ -321,6 +336,7 @@ Preencher Dados Complementares
     Fill Text    ${CAMPO_EMAIL_IDA}    ${EMAIL_PASSAGEIRO}
 
     Fill Text    ${CAMPO_EMAIL_VOLTA}    ${EMAIL_PASSAGEIRO}
+
 
 Preencher Documento
 
@@ -370,11 +386,13 @@ Preencher Documento
 
     Log To Console    DOCUMENTOS E DADOS COMPLETOS
 
+
 Validar Campos Preenchidos
 
     Wait For Elements State    ${BTN_SEGUIR_PAGAMENTO}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Log    Botão pagamento encontrado
+
 
 Seguir Para Pagamento
 
@@ -390,6 +408,7 @@ Seguir Para Pagamento
     Wait For Elements State    ${BTN_SEGUIR_PAGAMENTO}    enabled    timeout=${TIMEOUT_MUITO_MUITO_LONGO}
 
     Click    ${BTN_SEGUIR_PAGAMENTO}
+
 
 Verificar Campos Vazios
 
@@ -420,6 +439,7 @@ Verificar Campos Vazios
 
     Log To Console    EMAIL IDA: ${email_ida}
     Log To Console    EMAIL VOLTA: ${email_volta}
+
 
 Confirmar Compra
     Wait For Elements State    ${CONFIRMAR_COMPRA}    visible    timeout=${TIMEOUT_MUITO_LONGO}
@@ -460,12 +480,14 @@ Preencher Dados de Pagamento
 
     Fill Text                  ${PREENCHER_DADOS_PAGAMENTO_NAME}    ${NOME_CARTAO_TESTE}
 
+
 Finalizar Pagamento
     Wait For Elements State    ${FINALIZAR_PAGAMENTO}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Scroll To Element          ${FINALIZAR_PAGAMENTO}
 
     Click                      ${FINALIZAR_PAGAMENTO}
+
 
 Confirmar Pagamento Safrapay
     Wait For Elements State    ${BTN_CONFIRMAR_SAFRAPAY}    visible    timeout=${TIMEOUT_MUITO_LONGO}
@@ -476,6 +498,7 @@ Confirmar Pagamento Safrapay
 
     Wait For Load State        networkidle    timeout=${TIMEOUT_MUITO_LONGO}
 
+
 Validar Nova Pagina
     ${URL_ATUAL}=    Get Url
 
@@ -483,12 +506,14 @@ Validar Nova Pagina
 
     Wait For Elements State    xpath=//body    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
+
 Continuar Na Pagina De Viagens
     Wait For Elements State    ${CONTINUAR_PAGINA}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
     Scroll To Element          ${CONTINUAR_PAGINA}
 
     Click                      ${CONTINUAR_PAGINA}
+
 
 Validar Proxima Pagina
     ${URL_ATUAL}=    Get Url
@@ -499,8 +524,8 @@ Validar Proxima Pagina
 
     Should Contain             ${URL_ATUAL}    /travels
 
+
 Fechar Modal PDF
     Wait For Elements State    ${FECHAR_MODAL}    visible    timeout=${TIMEOUT_MUITO_LONGO}
 
-    Click                      ${FECHAR_MODAL}
-    
+    Click                      ${FECHAR_MODAL}    

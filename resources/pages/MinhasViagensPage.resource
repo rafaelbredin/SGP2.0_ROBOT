@@ -34,8 +34,6 @@ ${LOCALIZADOR_EXIBIDO}              xpath=//span[contains(@class,"sc-iYrLis") an
 Abrir Menu Lateral
     Wait For Elements State    ${BTN_MENU_LATERAL}    visible    timeout=${TIMEOUT_LONGO}
     Click                      ${BTN_MENU_LATERAL}
-    Sleep                      ${PAUSA_CURTA}
-
 
 Ir Para Consultar Passagens
     Abrir Menu Lateral
@@ -44,8 +42,6 @@ Ir Para Consultar Passagens
     Click                      ${OPCAO_CONSULTAR_PASSAGENS}
 
     Wait For Elements State    ${CAMPO_LOCALIZADOR}    visible    timeout=${TIMEOUT_LONGO}
-    Sleep                      ${PAUSA_PADRAO}
-
 
 Voltar Para Listagem De Viagens
     [Documentation]    Navega diretamente para a tela "Minhas Viagens" via URL
@@ -53,8 +49,6 @@ Voltar Para Listagem De Viagens
     ...                reiniciar a listagem durante tentativas sucessivas.
     Go To    ${URL_MINHAS_VIAGENS}
     Wait For Elements State    ${CAMPO_LOCALIZADOR}    visible    timeout=${TIMEOUT_CURTO}
-    Sleep    ${PAUSA_PADRAO}
-
 
 # ==========================================================
 # Busca / Listagem de passagens
@@ -65,8 +59,6 @@ Buscar Passagem Por Localizador
 
     Fill Text    ${CAMPO_LOCALIZADOR}    ${localizador}
     Click        ${BTN_BUSCAR}
-    Sleep        ${PAUSA_PADRAO}
-
 
 Capturar Localizador Da Passagem
     Wait For Elements State    ${LOCALIZADOR_EXIBIDO}    visible    timeout=${TIMEOUT_CURTO}

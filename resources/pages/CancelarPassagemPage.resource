@@ -77,13 +77,10 @@ Iniciar Cancelamento
 
 Selecionar Justificativa - Motivos Pessoais
     Wait For Elements State    ${INPUT_JUSTIFICATIVA}    attached    timeout=${TIMEOUT_LONGO}
-    Evaluate JavaScript         ${INPUT_JUSTIFICATIVA}
-    ...    (element) => element.dispatchEvent(new MouseEvent('mousedown', {bubbles: true}))
+    Evaluate JavaScript         ${INPUT_JUSTIFICATIVA}    (element) => element.dispatchEvent(new MouseEvent('mousedown', {bubbles: true}))
 
     Wait For Elements State    ${OPCAO_JUSTIFICATIVA_PESSOAL}    visible    timeout=${TIMEOUT_CURTO}
     Click                      ${OPCAO_JUSTIFICATIVA_PESSOAL}
-
-    Sleep    ${PAUSA_CURTA}
 
 
 Confirmar Cancelamento
@@ -98,8 +95,7 @@ Confirmar Cancelamento
 Validar Status Cancelado
     [Arguments]    ${localizador}
 
-    ${xpath_linha}=    Set Variable
-    ...    xpath=(//div[normalize-space(text())="${localizador}"]/parent::div)[1]
+    ${xpath_linha}=    Set Variable    xpath=(//div[normalize-space(text())="${localizador}"]/parent::div)[1]
 
     Wait For Elements State    ${xpath_linha}    visible    timeout=${TIMEOUT_LONGO}
 
