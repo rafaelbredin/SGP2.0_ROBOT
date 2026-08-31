@@ -18,6 +18,6 @@ Cancelar Passagem Com Sucesso
     Confirmar Cancelamento
     Preencher Dados Do Cartao De Teste
     Confirmar Pagamento
-    Take Screenshot    EOF
+    # Take Screenshot    EOF
     Validar Retorno Para Minhas Viagens
     Validar Status Cancelado    ${localizador}

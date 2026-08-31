@@ -95,11 +95,11 @@ Confirmar Cancelamento
 Validar Status Cancelado
     [Arguments]    ${localizador}
 
-    ${xpath_linha}=    Set Variable    xpath=(//div[normalize-space(text())="${localizador}"]/parent::div)[1]
+    ${linha_do_localizador} =    Set Variable    xpath=(//div[normalize-space(text())="${localizador}"]/parent::div)[1]
 
-    Wait For Elements State    ${xpath_linha}    visible    timeout=${TIMEOUT_LONGO}
+    Wait For Elements State    ${linha_do_localizador}    visible    timeout=${TIMEOUT_LONGO}
 
-    ${status}=    Get Text    ${xpath_linha}
+    ${status} =    Get Text    ${linha_do_localizador}
 
     Log To Console    STATUS APÓS CANCELAMENTO: ${status}
 
