@@ -11,7 +11,7 @@ Cancelar Passagem Com Sucesso
     Ir Para Consultar Passagens
     Abrir Detalhes De Passagem Cancelavel
     
-    ${localizador}=    Capturar Localizador Da Passagem
+    ${localizador} =    Capturar Localizador Da Passagem
 
     Iniciar Cancelamento
     Selecionar Justificativa - Motivos Pessoais
